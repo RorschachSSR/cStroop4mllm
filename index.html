@@ -20,14 +20,13 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <!-- Quiet Top Navigation -->
   <header class="site-nav">
     <div class="container nav-inner">
       <a class="nav-brand" href="#top">cStroop4mllm</a>
       <nav class="nav-links" aria-label="Page sections">
         <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
-        <a href="#results">Results</a>
+        <a href="#results">Main Results</a>
         <a href="#supplementary">Supplementary</a>
         <a href="#reader">PDF Reader</a>
         <a href="#citation">Citation</a>
@@ -36,7 +35,7 @@
   </header>
 
   <main id="top">
-    <!-- Paper Title, Authors & Links -->
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <p class="venue-line">AAAI 2027 &middot; Extended Version</p>
@@ -126,12 +125,8 @@
             <span class="zoom-hint">Click to enlarge</span>
           </div>
           <figcaption class="figure-caption">
-            <strong>Figure 1. The continuous, Stroop-like color-naming paradigm.</strong>
-            (<strong>A</strong>) Stimulus set: each word is rendered across the 320 chromatic Munsell chips of the World Color Survey (40 hues &times; 8 lightness levels).
-            (<strong>B</strong>) Example trial: the model reports the ink color from eleven basic color terms (BCTs), sampled ten times.
-            (<strong>C</strong>) Resulting per-cell raw response counts.
-            (<strong>D</strong>) Per term, noisy per-cell counts are smoothed into an uncertainty-aware surface by one-vs-rest Gaussian-process classification (GPC) and calibrated joint Dirichlet reconstruction across the BCTs.
-            (<strong>E</strong>) Contrasting a word's surface against the neutral-word baseline isolates its graded semantic shift <code>md(l, h)</code> (black contours: <em>P</em>(yellow) = 0.5).
+            <strong>Figure 1. Continuous Stroop color-naming paradigm.</strong>
+            (<strong>A</strong>) Words rendered across all 320 chromatic WCS Munsell chips; (<strong>B&ndash;C</strong>) 10 repeated trials per cell over 11 basic color terms; (<strong>D</strong>) OvR GPC + joint Dirichlet surface reconstruction; (<strong>E</strong>) word-minus-neutral semantic shift <code>md(l, h)</code>.
           </figcaption>
         </figure>
       </div>
@@ -140,40 +135,33 @@
     <!-- Abstract -->
     <section id="abstract" class="section">
       <div class="container">
-        <div class="prose">
-          <h2 class="section-title">Abstract</h2>
-          <p class="abstract-p">
-            Prior work has documented Stroop-like effects in multimodal large language models (MLLMs), showing that task-irrelevant text can influence instructed judgments, a behavior often read as a deficiency of early-stage models. However, this conflict framing, typically tested with a handful of incongruent word&ndash;color pairs, leaves open a more fundamental question: does language exert a general influence on perceptual judgments, beyond discrete failures of executive control? We therefore present MLLMs with text rendered in colors densely sampled across Munsell space and instruct them to report the ink color while ignoring the text, reconstructing the naming behavior as a smooth surface over color space. Comparing surfaces elicited by color words and color-associated nouns against neutral-word baselines, we find that across five contemporary MLLMs, task-irrelevant semantics systematically shift color reports toward the meaning of the text. The shift persists even when models explicitly identify the text as irrelevant, indicating an automatic component resistant to deliberative reasoning. Critically, the influence is local: it peaks at category boundaries with ambiguous visual evidence, declines with semantic&ndash;visual distance, concentrates on the associated color channel, and vanishes for distant colors&mdash;a geometry verified by an independent color-match rating and controls for color-name uncertainty. This pattern parallels hierarchical Bayesian causal inference in human multisensory perception, where cues are integrated when inferred to share a common source. Together, these results show that language does not merely conflict with vision, but continuously and selectively reshapes perceptual reports, in a manner strikingly parallel to principles of human cue integration.
-          </p>
-        </div>
+        <h2 class="section-title">Abstract</h2>
+        <p class="abstract-p">
+          Prior work has documented Stroop-like effects in multimodal large language models (MLLMs), showing that task-irrelevant text can influence instructed judgments, a behavior often read as a deficiency of early-stage models. However, this conflict framing, typically tested with a handful of incongruent word&ndash;color pairs, leaves open a more fundamental question: does language exert a general influence on perceptual judgments, beyond discrete failures of executive control? We therefore present MLLMs with text rendered in colors densely sampled across Munsell space and instruct them to report the ink color while ignoring the text, reconstructing the naming behavior as a smooth surface over color space. Comparing surfaces elicited by color words and color-associated nouns against neutral-word baselines, we find that across five contemporary MLLMs, task-irrelevant semantics systematically shift color reports toward the meaning of the text. The shift persists even when models explicitly identify the text as irrelevant, indicating an automatic component resistant to deliberative reasoning. Critically, the influence is local: it peaks at category boundaries with ambiguous visual evidence, declines with semantic&ndash;visual distance, concentrates on the associated color channel, and vanishes for distant colors&mdash;a geometry verified by an independent color-match rating and controls for color-name uncertainty. This pattern parallels hierarchical Bayesian causal inference in human multisensory perception, where cues are integrated when inferred to share a common source. Together, these results show that language does not merely conflict with vision, but continuously and selectively reshapes perceptual reports, in a manner strikingly parallel to principles of human cue integration.
+        </p>
       </div>
     </section>
 
-    <!-- Method & Experimental Coverage -->
+    <!-- 1. Method & Experimental Setup -->
     <section id="method" class="section">
       <div class="container">
-        <div class="prose">
-          <h2 class="section-title">Paradigm &amp; Experimental Scope</h2>
-          <p class="body-p">
-            Each stimulus renders a word as centered 56-px glyphs on a 224&times;224 black canvas in one of the 320 chromatic Munsell chips of the World Color Survey (40 hues &times; 8 lightness levels, response vocabulary of 11 basic color terms). We evaluate five contemporary MLLMs&mdash;<strong>Claude 3.7 Sonnet</strong>, <strong>GPT-4o (2024-11-20)</strong>, <strong>GPT-5.5</strong>, <strong>Kimi-K2.6</strong>, and <strong>Qwen3.6-27B</strong>&mdash;on a 12-word <em>primary set</em> (prototypes: <em>red, green, blue, yellow</em>; associates: <em>tomato, frog, sky, lemon</em>; neutrals: <em>jail, keg, palace, table</em>), and evaluate Claude, Kimi, and Qwen on a 62-word <em>expansion set</em> covering all eight chromatic BCTs (6 associated nouns per BCT plus 6 shared neutral controls, independently validated by text-only 2AFC probes).
-          </p>
-          <p class="body-p">
-            Every (word, chip) pair is queried ten times at temperature 1.0. For each word, we fit cyclic-hue RBF Gaussian-process classifiers across the eleven BCTs and combine them into a calibrated per-cell Dirichlet posterior on an interpolated 40&times;100 grid, while retaining raw 320-chip counts for reconstruction-free controls. Estimated surfaces predict held-out response frequencies at Pearson <em>r</em> = 0.88&ndash;0.94, match GPT-4o top-20 token log-probabilities at <em>r</em> = 0.960, and remain stable across 12 alternative GPC configurations (median <em>r</em> &gt; 0.99, median JSD &lt; 0.010).
-          </p>
-          <p class="body-p">
-            To isolate semantic influence and test competing mechanisms, we collect four auxiliary experiments: (1) a five-model <strong>shuffled-letter control</strong> (e.g., <em>red &rarr; erd</em>); (2) a word-free 29&times;29-px <strong>pure-color baseline</strong> (<code>qtrbase</code>) measuring bare-patch naming uncertainty; (3) a five-model label-free <strong>0&ndash;100 color-match rating</strong>; and (4) <strong>paired explicit reasoning</strong> runs (full 320 chips in Claude; stratified 40-chip subset in Kimi and Qwen) together with <strong>top-20 token log-probabilities</strong> (GPT-4o and Qwen).
-          </p>
-        </div>
+        <h2 class="section-title">Method &amp; Experimental Setup</h2>
+
+        <ul class="setup-list">
+          <li><strong>Stimuli &amp; Models:</strong> 320 WCS Munsell chips (40 hues &times; 8 lightness levels, 11 BCTs, 10 samples/cell) across five MLLMs on the 12-word primary set (prototypes, color-associated nouns, neutral controls) and three MLLMs on the 62-word expansion set across all eight chromatic BCTs.</li>
+          <li><strong>Surface Reconstruction:</strong> Cyclic-hue RBF GPC + calibrated 11-BCT joint Dirichlet posterior on a 40&times;100 grid (CV <em>r</em> = 0.88&ndash;0.94; GPT-4o logprob <em>r</em> = 0.960), complemented by raw 320-chip analyses.</li>
+          <li><strong>Auxiliary Controls:</strong> Shuffled-letter strings (5 models), word-free 29&times;29-px patches <code>qtrbase</code> (3 models), 0&ndash;100 label-free color-match ratings (5 models), paired reasoning runs (3 models), and top-20 token log-probabilities (2 models).</li>
+        </ul>
 
         <div class="table-wrap">
           <table class="academic-table">
             <caption>
-              <strong>Table 1 (Appendix Table 3).</strong> Model-by-experiment coverage across all five evaluated MLLMs.
+              <strong>Table 1 (Appendix Table 3).</strong> Model-by-experiment coverage matrix.
             </caption>
             <thead>
               <tr>
                 <th>Model</th>
-                <th class="ctr">Primary Beta<br/>(12w &times; 320)</th>
+                <th class="ctr">Primary<br/>(12w &times; 320)</th>
                 <th class="ctr">Shuffled<br/>(12w &times; 320)</th>
                 <th class="ctr">Expansion<br/>(62w &times; 320)</th>
                 <th class="ctr">Color-Match<br/>Rating</th>
@@ -190,7 +178,7 @@
                 <td class="ctr check-yes">&check;</td>
                 <td class="ctr check-yes">&check; (Full)</td>
                 <td class="ctr check-yes">&check;</td>
-                <td class="ctr check-yes">&check; (320 chips)</td>
+                <td class="ctr check-yes">&check; (320)</td>
                 <td class="ctr check-no">&mdash;</td>
               </tr>
               <tr>
@@ -200,7 +188,7 @@
                 <td class="ctr check-yes">&check;</td>
                 <td class="ctr check-yes">&check; (Full)</td>
                 <td class="ctr check-yes">&check;</td>
-                <td class="ctr check-yes">&check; (40 chips)</td>
+                <td class="ctr check-yes">&check; (40)</td>
                 <td class="ctr check-no">&mdash;</td>
               </tr>
               <tr>
@@ -210,7 +198,7 @@
                 <td class="ctr check-yes">&check;</td>
                 <td class="ctr check-yes">&check; (Full)</td>
                 <td class="ctr check-yes">&check;</td>
-                <td class="ctr check-yes">&check; (40 chips)</td>
+                <td class="ctr check-yes">&check; (40)</td>
                 <td class="ctr check-yes">&check; (vLLM)</td>
               </tr>
               <tr>
@@ -236,12 +224,12 @@
             </tbody>
           </table>
           <p class="table-note">
-            <sup>*</sup>Claude's shuffled-letter run was acquired in reasoning mode; all other shuffled-letter runs were acquired without explicit reasoning. Text-only 2AFC vocabulary validation was conducted on Claude 3.7 Sonnet, Kimi-K2.6, and Qwen3.6-27B.
+            <sup>*</sup>Claude's shuffled-letter run was acquired in reasoning mode; all other shuffled runs without explicit reasoning.
           </p>
         </div>
 
         <details class="word-details">
-          <summary>62-word expansion set vocabulary (8 BCTs, 48 associated nouns, 6 neutral controls)</summary>
+          <summary>62-word expansion vocabulary (8 BCTs, 48 associated nouns, 6 neutral controls)</summary>
           <div class="word-grid">
             <div class="word-row"><span class="color-label">red</span><span>chili, tomato<sup>&dagger;</sup>, heart, blood, cherry, apple</span></div>
             <div class="word-row"><span class="color-label">green</span><span>moss, grass, pea, celery, jade<sup>&dagger;</sup>, pickle</span></div>
@@ -252,28 +240,30 @@
             <div class="word-row"><span class="color-label">pink</span><span>piglet, peony, pig, tutu, blush<sup>&dagger;</sup>, donut</span></div>
             <div class="word-row"><span class="color-label">brown</span><span>peanut, bread, wood, bark, soil, coffee</span></div>
           </div>
-          <p class="table-note" style="padding-bottom: 12px;">
-            Shared neutral controls: <em>mirror, table, vacuum, proton, tent, chair</em>. Words marked <sup>&dagger;</sup> are the 8 potential lexical color terms excluded in the strict 40-word non-color check.
+          <p class="table-note" style="padding-bottom: 10px;">
+            Neutrals: <em>mirror, table, vacuum, proton, tent, chair</em>. <sup>&dagger;</sup>8 potential color terms removed in the strict 40-word check.
           </p>
         </details>
       </div>
     </section>
 
-    <!-- Main Results -->
+    <!-- 2. Main Results (Core Four Findings) -->
     <section id="results" class="section">
       <div class="container">
-        <div class="prose">
-          <h2 class="section-title">Main Results</h2>
+        <h2 class="section-title">Main Results</h2>
+        <div class="sub-jump">
+          <a href="#res-1">1. Cross-Model Lift</a>
+          <a href="#res-2">2. Hierarchical Locality</a>
+          <a href="#res-3">3. Independent Color-Match Rating</a>
+          <a href="#res-4">4. Explicit Reasoning Persistence</a>
         </div>
 
-        <!-- 1. Cross-model graded influence -->
-        <div class="finding-entry">
-          <div class="prose">
-            <h3 class="finding-title"><span class="finding-index">1.</span>Graded semantic influence across five MLLMs</h3>
-            <p class="body-p">
-              Over a shared region of interest (union of cells with <code>|md| &ge; 0.10</code> in at least one model), prototype color words produced positive congruent lifts in every model and channel, averaging <strong>+0.152</strong> (95% CI [0.109, 0.196]; leave-one-model-out ROI +0.156)&mdash;roughly <strong>3.4&times;</strong> the lift of color-associated nouns (<strong>+0.045</strong>, 95% CI [0.010, 0.080]; Fig. 2). Across all 4,000 cells without ROI selection, the five models agreed on where shifts occur in color space (mean pairwise Pearson <em>r</em> = <strong>0.464</strong> for prototypes, <em>z</em> = 18.1; <em>r</em> = <strong>0.098</strong> for associates, <em>z</em> = 4.8; both toroidal roll-null <em>p</em> &approx; 0.0005; Fig. 3). Disrupting canonical word form via shuffled letters collapsed raw-cell congruent lift across all five models from +0.016 to +0.002, and associated-noun lifts replicated on the 62-word expansion set even after excluding all eight potential lexical color terms (100/120 model&ndash;word pairs positive, pooled lift +0.075 [0.061, 0.090]).
-            </p>
-          </div>
+        <!-- Finding 1 -->
+        <div id="res-1" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">1.</span>Graded semantic influence across five MLLMs</h3>
+          <p class="lead-p">
+            Shared-ROI congruent lift averages <strong>+0.152</strong> [0.109, 0.196] for prototypes vs. <strong>+0.045</strong> [0.010, 0.080] for associates (&approx;3.4&times;), with significant cross-model spatial agreement across the 4,000-cell grid (<em>r</em> = 0.464 / 0.098, roll-null <em>p</em> &approx; 0.0005).
+          </p>
 
           <div class="fig-grid-2">
             <figure class="figure-card">
@@ -282,96 +272,79 @@
                 <span class="zoom-hint">Click to enlarge</span>
               </div>
               <figcaption class="figure-caption">
-                <strong>Figure 2.</strong> Union-ROI mean congruent-channel shift <code>md</code> per model and channel (error bars: ROI-mean posterior SD) for (<strong>A</strong>) prototype and (<strong>B</strong>) color-associated words. Black dots mark equal-weight pooled means with between-unit 95% CIs.
+                <strong>Figure 2. Cross-model consistency:</strong> Union-ROI shift <code>md</code> per model and channel for (<strong>A</strong>) prototypes and (<strong>B</strong>) associates.
               </figcaption>
             </figure>
 
             <figure class="figure-card">
               <div class="figure-stage">
-                <img src="assets/figures/fig3_effect_units.png" width="1300" height="1103" alt="Figure 3: Spatial agreement of congruent lift maps across the five MLLMs" loading="lazy" />
+                <img src="assets/figures/fig3_effect_units.png" width="1300" height="1103" alt="Figure 3: Spatial agreement of congruent lift maps across five MLLMs" loading="lazy" />
                 <span class="zoom-hint">Click to enlarge</span>
               </div>
               <figcaption class="figure-caption">
-                <strong>Figure 3.</strong> Spatial agreement across the five models. Each panel bins one word's 40&times;100 <code>md</code> map (8&times;20): fill encodes cross-model mean, square size directional consistency. Asterisks mark toroidal roll-null significance (<em>P</em> = 2,000).
+                <strong>Figure 3. Spatial agreement:</strong> Cross-model mean <code>md</code> (fill) and directional consistency (size) with toroidal roll-null significance.
               </figcaption>
             </figure>
           </div>
         </div>
 
-        <!-- 2. Hierarchical locality -->
-        <div class="finding-entry">
-          <div class="prose">
-            <h3 class="finding-title"><span class="finding-index">2.</span>The influence is hierarchically local</h3>
-            <p class="body-p">
-              Expressed against standardized elliptical distance <code>d</code> from each color's neutral-baseline intrinsic-tuning cluster (<code>d = 1</code>: 1&sigma; contour), the 62-word expansion set yields a consistent nonmonotonic curve across Claude, Kimi, and Qwen (and across all five models on the primary set): lift is small inside the saturated cluster core (<code>d &lt; 1</code>), peaks in the category-transition band (<strong><code>d &approx; 1.75&ndash;2.25</code></strong> in 22/24 model&times;group profiles, between-model peak SD &le; 0.026), and vanishes by <code>d &approx; 3.5</code> (Fig. 4A). Near the color's territory, <strong>77%&ndash;90%</strong> of positive enhancement concentrates on the congruent channel (vs. 1/11 &approx; 9.1% chance), decaying toward chance in the far field (Fig. 4B). Crucially, the log-odds shift <code>&Delta;L(d)</code> itself decreases with distance&mdash;disfavoring a constant additive logit bias&mdash;while word-free uncertainty controls (<code>qtrbase</code>) and trial-level log-probability mixture diagnostics in GPT-4o and Qwen3.6-27B further support consistency-dependent, hierarchical modulation.
-            </p>
-          </div>
+        <!-- Finding 2 -->
+        <div id="res-2" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">2.</span>The influence is hierarchically local</h3>
+          <p class="lead-p">
+            Measured against normalized distance <code>d</code> from each color's neutral intrinsic-tuning cluster (62-word expansion set), lift peaks at category boundaries (<strong><em>d</em> &approx; 1.75&ndash;2.25</strong> in 22/24 curves), concentrates on the congruent channel nearby (<strong>77%&ndash;90%</strong> vs. 9.1% chance), and vanishes by <em>d</em> &approx; 3.5.
+          </p>
 
-          <figure class="figure-card fig-narrow">
+          <figure class="figure-card fig-w-720">
             <div class="figure-stage">
-              <img src="assets/figures/fig4_locality.png" width="1400" height="620" alt="Figure 4: Semantic influence is local in color space" loading="lazy" />
+              <img src="assets/figures/fig4_locality.png" width="1400" height="620" alt="Figure 4: Semantic influence is local in color space (62-word expansion set)" loading="lazy" />
               <span class="zoom-hint">Click to enlarge</span>
             </div>
             <figcaption class="figure-caption">
-              <strong>Figure 4.</strong> Semantic influence is local in color space (three models; 62-word expansion set) plotted against normalized distance <code>d</code> from each color's intrinsic-tuning cluster center (<code>d = 1</code>: 1&sigma; contour). (<strong>A</strong>) Congruent lift peaks at category boundaries and vanishes at large distances. (<strong>B</strong>) Positive enhancement concentrates on the congruent channel nearby and declines toward chance (1/11). Thin lines: models; thick lines/bands: mean &plusmn; SD.
+              <strong>Figure 4. Hierarchical locality (3 models; 62-word expansion set):</strong> (<strong>A</strong>) Congruent lift peaks in the boundary transition and vanishes far away; (<strong>B</strong>) positive enhancement concentrates on the congruent channel nearby and declines toward chance (1/11).
             </figcaption>
           </figure>
         </div>
 
-        <!-- 3. Independent color-match rating -->
-        <div class="finding-entry" data-tab-group="rating">
-          <div class="prose">
-            <h3 class="finding-title"><span class="finding-index">3.</span>An independent color-match rating validates the distance axis</h3>
-            <p class="body-p">
-              Across all five models on the primary set, independently elicited 0&ndash;100 color-match ratings (requiring no verbal color labels) declined strongly and monotonically with naming-derived distance <code>d</code> for <strong>all 8/8 words</strong> in every model (mean Spearman <em>&rho;</em> from &minus;0.753 to &minus;0.891, Wilcoxon <em>p</em> = 0.0078 per model). Binning chips by this independent axis recovered the inverted-U profile in full-distribution Jensen&ndash;Shannon distance (concave peaks at intermediate ratings 38.7&ndash;46.5, quadratic outperforming linear fits in all five models) as well as congruent lift.
-            </p>
-          </div>
+        <!-- Finding 3 -->
+        <div id="res-3" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">3.</span>An independent color-match rating validates the distance axis</h3>
+          <p class="lead-p">
+            Label-free 0&ndash;100 color-match ratings decline monotonically with <em>d</em> across all 8/8 words in every model (mean <em>&rho;</em> = &minus;0.75 to &minus;0.89, Wilcoxon <em>p</em> = 0.0078) and directly recover the concave inverted-U shift profile.
+          </p>
 
-          <div class="tab-bar" role="tablist" aria-label="Color-match rating figures">
-            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab-target="rating-dist">
-              Rating vs. distance (Appendix Fig. 15)
-            </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="rating-invu">
-              Inverted-U profile by rating (Appendix Fig. 16)
-            </button>
-          </div>
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_rating_distance.png" width="1900" height="1201" alt="Appendix Figure 15: Independent color-match rating versus distance across five models" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 15. Rating vs. distance (5 models):</strong> (<strong>a&ndash;e</strong>) 0&ndash;100 ratings binned by <em>d</em>; (<strong>f</strong>) per-word Spearman <em>&rho;</em> with Fisher 95% CIs.
+            </figcaption>
+          </figure>
 
-          <div class="tab-panel active" data-tab-panel="rating-dist">
-            <figure class="figure-card">
-              <div class="figure-stage">
-                <img src="assets/figures/app_rating_distance.png" width="1900" height="1201" alt="Appendix Figure 15: Independent color-match rating versus normalized distance across five models" loading="lazy" />
-                <span class="zoom-hint">Click to enlarge</span>
-              </div>
-              <figcaption class="figure-caption">
-                <strong>Appendix Figure 15.</strong> (<strong>a&ndash;e</strong>) Independent 0&ndash;100 color-match rating binned by normalized distance <code>d</code> across all five models (solid: prototypes; dashed: associates; thick: word-type means). (<strong>f</strong>) Per-word Spearman <em>&rho;</em> across all five models (8/8 words negative in every model; Fisher-transformed means and 95% CIs).
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="tab-panel" data-tab-panel="rating-invu">
-            <figure class="figure-card">
-              <div class="figure-stage">
-                <img src="assets/figures/app_rating_invertedu.png" width="1900" height="870" alt="Appendix Figure 16: Congruent lift and JSD shift versus color-match rating across five models" loading="lazy" />
-                <span class="zoom-hint">Click to enlarge</span>
-              </div>
-              <figcaption class="figure-caption">
-                <strong>Appendix Figure 16.</strong> (<strong>a</strong>) Congruent lift &Delta;<em>P</em> and (<strong>b</strong>) full-distribution Jensen&ndash;Shannon distance binned by independent color-match rating across all five models. Dotted vertical lines mark quadratic-fit vertices within [0, 100].
-              </figcaption>
-            </figure>
-          </div>
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_rating_invertedu.png" width="1900" height="870" alt="Appendix Figure 16: Inverted-U shift curves binned by color-match rating across five models" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 16. Inverted-U curves by rating (5 models):</strong> (<strong>a</strong>) Congruent lift &Delta;<em>P</em> and (<strong>b</strong>) full-distribution JSD peak at intermediate ratings (38.7&ndash;46.5).
+            </figcaption>
+          </figure>
 
           <div class="table-wrap">
             <table class="academic-table">
               <caption>
-                <strong>Table 2 (Appendix Table 12).</strong> Five-model primary-set color-match rating validation and locality summary (8 chromatic words).
+                <strong>Table 2 (Appendix Table 12).</strong> Five-model rating validation and primary-set locality summary.
               </caption>
               <thead>
                 <tr>
                   <th>Model</th>
                   <th class="num">Mean word &rho;</th>
                   <th class="num">Fisher 95% CI</th>
-                  <th class="num">Primary peak lift (<em>d</em>)</th>
-                  <th class="num">Far lift (<em>d</em> = 3.75)</th>
+                  <th class="num">Peak lift (<em>d</em>)</th>
+                  <th class="num">Far lift</th>
                   <th class="num">JSD vertex (&Delta;R&sup2;)</th>
                 </tr>
               </thead>
@@ -421,14 +394,12 @@
           </div>
         </div>
 
-        <!-- 4. Persistence under explicit reasoning -->
-        <div class="finding-entry">
-          <div class="prose">
-            <h3 class="finding-title"><span class="finding-index">4.</span>The influence persists despite explicit deliberation</h3>
-            <p class="body-p">
-              In full 320-chip paired reasoning vs. no-reasoning runs on Claude 3.7 Sonnet (38,400 trials/mode), explicit reasoning correctly framed the task as ink-color naming and frequently articulated excluding word meaning, yet left color reports virtually unchanged: major-color agreement stayed at <strong>&approx;97%</strong> regardless of explicit exclusion, and cellwise probabilities matched across modes at <strong><em>r</em> = 0.989</strong> (per-word JSD = 0.0457 vs. split-half floor 0.0424; Fig. 5). This persistence replicated on the matched 40-chip subset in <strong>Kimi-K2.6</strong> (<em>r</em> = 0.981, trace awareness 78.8%) and <strong>Qwen3.6-27B</strong> (<em>r</em> = 0.966, trace awareness 79.4%), showing no attenuation under deliberation.
-            </p>
-          </div>
+        <!-- Finding 4 -->
+        <div id="res-4" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">4.</span>The influence persists despite explicit deliberation</h3>
+          <p class="lead-p">
+            Explicit reasoning identifies the ink-color task and frequently instructs ignoring word meaning, yet leaves responses virtually unchanged in Claude 3.7 Sonnet (<strong><em>r</em> = 0.989</strong>, &approx;97% modal match; replicated in Kimi-K2.6 and Qwen3.6-27B below).
+          </p>
 
           <figure class="figure-card">
             <div class="figure-stage">
@@ -436,173 +407,238 @@
               <span class="zoom-hint">Click to enlarge</span>
             </div>
             <figcaption class="figure-caption">
-              <strong>Figure 5.</strong> Persistence under explicit reasoning (Claude 3.7 Sonnet; replicated in Kimi-K2.6 and Qwen3.6-27B). (<strong>A</strong>) For an ink color natively classified as <em>blue</em>, <em>green</em> and <em>frog</em> shift responses to <em>green</em> with (<em>r</em>) and without (<em>nr</em>) reasoning (10 draws per condition), despite traces explicitly rejecting word meaning. (<strong>B</strong>) Trace frequencies of color-task focus and explicit meaning exclusion. (<strong>C</strong>) Major-color agreement stays &approx;97% regardless of explicit exclusion. (<strong>D</strong>) Response probabilities with and without reasoning tightly match across word&ndash;channel cells (<em>r</em> = 0.989).
+              <strong>Figure 5. Explicit reasoning persistence (Claude 3.7 Sonnet):</strong> (<strong>A</strong>) Verbatim traces &amp; shifted responses; (<strong>B</strong>) awareness/exclusion frequencies; (<strong>C</strong>) &approx;97% major-color match regardless of exclusion; (<strong>D</strong>) cellwise alignment (<em>r</em> = 0.989).
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- Selected Supplementary Controls -->
+    <!-- 3. Supplementary Controls, Validation & Extended Analyses -->
     <section id="supplementary" class="section">
       <div class="container">
-        <div class="prose">
-          <h2 class="section-title">Selected Supplementary Analyses</h2>
-          <p class="section-intro">
-            Key control experiments and robustness diagnostics from the 21-page Supplementary Material.
+        <h2 class="section-title">Supplementary Controls, Validation &amp; Analyses</h2>
+        <div class="sub-jump">
+          <a href="#supp-a">A. Surface Validation &amp; Lexical Controls</a>
+          <a href="#supp-b">B. Semantic Specificity &amp; Existence</a>
+          <a href="#supp-c">C. Testing Alternative Accounts</a>
+          <a href="#supp-d">D. Kimi &amp; Qwen Reasoning Replication</a>
+        </div>
+
+        <!-- A. Surface Validation, Reliability & Lexical Controls -->
+        <div id="supp-a" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">A.</span>Surface validation, split-half reliability &amp; lexical controls</h3>
+          <p class="lead-p">
+            Reconstructed surfaces track GPT-4o top-20 logprobs (<em>r</em> = 0.960), show high 5/5 split-half reliability, match unsmoothed raw 320-chip locality across 12 GPC configurations (median <em>r</em> &gt; 0.99), and are unrelated to word length or frequency.
           </p>
-        </div>
 
-        <div data-tab-group="appendix-gallery">
-          <div class="tab-bar" role="tablist" aria-label="Supplementary analysis panels">
-            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab-target="app-shuffle">
-              Shuffled-Letter Control
-            </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="app-strict">
-              Strict 40 Non-Color Nouns
-            </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="app-robust">
-              Raw &amp; GPC Robustness
-            </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="app-qtrbase">
-              Uncertainty Control (qtrbase)
-            </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="app-logprob">
-              Logprob Mixtures
-            </button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="app-traces">
-              Kimi &amp; Qwen Reasoning
-            </button>
-          </div>
+          <figure class="figure-card fig-w-820">
+            <div class="figure-stage">
+              <img src="assets/figures/app_logprob_validation.png" width="1700" height="716" alt="Appendix Figure 3: GPT-4o top-20 log-probability validation of the GPC surface" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 3. Log-probability validation (GPT-4o):</strong> GPC surface probabilities match top-20 token logprobs cell by cell (<em>r</em> = 0.960).
+            </figcaption>
+          </figure>
 
-          <div class="tab-panel active" data-tab-panel="app-shuffle">
-            <p class="body-p">
-              Permuting within-word letters across all 320 chips (e.g., <em>red &rarr; erd</em>, <em>tomato &rarr; aomtto</em>) while keeping glyph inventory, rendering, and prompt fixed collapses pooled raw-cell congruent lift across all 40 model&ndash;word units from <strong>+0.0164</strong> [0.0110, 0.0219] to <strong>+0.0021</strong> [&minus;0.0008, 0.0049], with reliable absolute reduction toward zero in every model (Appendix Sec. 4, Table 8 &amp; Fig. 7).
-            </p>
-            <figure class="figure-card">
-              <div class="figure-stage">
-                <img src="assets/figures/app_shuffle_control.png" width="1900" height="1011" alt="Appendix Figure 7: Five-model shuffled-letter semantic control on raw 320-cell congruent lifts" loading="lazy" />
-                <span class="zoom-hint">Click to enlarge</span>
-              </div>
-              <figcaption class="figure-caption">
-                <strong>Appendix Figure 7.</strong> Five-model shuffled-letter control on raw 320-cell congruent lifts: (<strong>a</strong>) signed lift collapse from intact words to shuffled strings; (<strong>b</strong>) absolute reduction toward zero (<code>|Beta| &minus; |Shuffle|</code>) with 5,000-draw bootstrap 95% CIs.
-              </figcaption>
-            </figure>
-          </div>
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_reliability.png" width="1800" height="860" alt="Appendix Figure 4: Exhaustive 5/5 split-half reliability across five models" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 4. Split-half reliability:</strong> Exhaustive 5/5 trial partitions (126 splits/model) confirm stable neutral baselines and semantic surfaces across all five models.
+            </figcaption>
+          </figure>
 
-          <div class="tab-panel" data-tab-panel="app-strict">
-            <p class="body-p">
-              Excluding all eight expansion nouns that can also serve as English color terms (<em>violet, lilac, cobalt, jade, blush, orchid, plum, tomato</em>) leaves 40 strictly non-color concrete nouns whose congruent lift remains clearly positive across Claude (+0.0557), Kimi (+0.0934), and Qwen (+0.0773), with <strong>100/120</strong> model&ndash;word pairs and <strong>36/40</strong> word means positive (pooled union-ROI +0.0755 [0.0610, 0.0897]; Appendix Sec. 4, Table 6 &amp; Fig. 6).
-            </p>
-            <figure class="figure-card fig-narrow">
-              <div class="figure-stage">
-                <img src="assets/figures/app_strict_effect.png" width="1750" height="2104" alt="Appendix Figure 6: Expansion associated-noun effects after excluding eight potential lexical color terms" loading="lazy" />
-                <span class="zoom-hint">Click to enlarge</span>
-              </div>
-              <figcaption class="figure-caption">
-                <strong>Appendix Figure 6.</strong> Expansion associated-noun effects before and after removing all eight potential lexical color terms (highlighted in dark red): per-word lifts (<strong>a</strong>), stratified word-cluster bootstrap means (<strong>b</strong>), and positive-pair fractions (<strong>c</strong>).
-              </figcaption>
-            </figure>
-          </div>
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_reconstruction_robustness.png" width="1900" height="945" alt="Appendix Figure 5: Raw 320-chip locality and 12 GPC hyperparameter configurations" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 5. Reconstruction robustness:</strong> (<strong>a</strong>) Unsmoothed raw 320-chip locality matches GPC; (<strong>b</strong>) 12 alternative GPC configurations yield median <em>r</em> &gt; 0.99.
+            </figcaption>
+          </figure>
 
-          <div class="tab-panel" data-tab-panel="app-robust">
-            <p class="body-p">
-              Unsmoothed empirical proportions on the raw 320 WCS chips recover the same boundary-peaked locality curve, and refitting across 12 alternative GPC configurations (varying seeds, inducing points, iterations, and grids) yields median pairwise correlation <strong><em>r</em> &gt; 0.99</strong> and median <strong>JSD &lt; 0.010</strong> (Appendix Sec. 3, Table 5 &amp; Fig. 5).
-            </p>
-            <figure class="figure-card">
-              <div class="figure-stage">
-                <img src="assets/figures/app_reconstruction_robustness.png" width="1900" height="945" alt="Appendix Figure 5: Reconstruction robustness comparing raw 320-chip locality and 12 GPC configurations" loading="lazy" />
-                <span class="zoom-hint">Click to enlarge</span>
-              </div>
-              <figcaption class="figure-caption">
-                <strong>Appendix Figure 5.</strong> (<strong>a</strong>) Raw 320-chip empirical congruent lift versus GPC-reconstructed locality across distance <code>d</code>. (<strong>b</strong>) Stability of pooled prototype and associate lifts across 12 alternative GPC configurations.
-              </figcaption>
-            </figure>
-          </div>
+          <h4 class="group-label">Lexical Controls (Length &amp; Frequency)</h4>
+          <div data-tab-group="lexical-controls">
+            <div class="tab-bar" role="tablist" aria-label="Parallel lexical control diagnostics">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab-target="lex-balance">
+                Category balance (App. Fig. 1)
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="lex-assoc">
+                Effect vs. length &amp; frequency (App. Fig. 2)
+              </button>
+            </div>
 
-          <div class="tab-panel" data-tab-panel="app-qtrbase">
-            <p class="body-p">
-              Controlling for bare 29&times;29-px color-patch naming uncertainty (<code>qtrbase</code>) shows that strictly positive lifts persist on <strong>zero-entropy chips</strong> (<code>U = 0</code> bits: Claude +0.0176, Kimi +0.0090, Qwen +0.0156), and in within-chip fixed-effects regressions absorbing chip and word indicators, semantic&ndash;visual consistency <code>C</code> and <code>U &times; C</code> add strictly positive incremental <strong>&Delta;R&sup2;</strong> beyond bare-patch target probability <code>Q</code> in all three models (Appendix Sec. 6, Table 11 &amp; Fig. 12&ndash;13).
-            </p>
-            <div class="fig-grid-2">
-              <figure class="figure-card">
+            <div class="tab-panel active" data-tab-panel="lex-balance">
+              <figure class="figure-card fig-w-820" style="margin-top:0;">
                 <div class="figure-stage">
-                  <img src="assets/figures/app_uncertainty_curve.png" width="1900" height="677" alt="Appendix Figure 12: Semantic target lift versus word-free color-naming entropy" loading="lazy" />
+                  <img src="assets/figures/app_lexical_balance.png" width="1800" height="1279" alt="Appendix Figure 1: Lexical balance of word length and frequency across categories" loading="lazy" />
                   <span class="zoom-hint">Click to enlarge</span>
                 </div>
                 <figcaption class="figure-caption">
-                  <strong>Appendix Figure 12.</strong> Mean Beta semantic lift plotted against word-free (<code>qtrbase</code>) naming entropy <em>U</em> (bits).
-                </figcaption>
-              </figure>
-              <figure class="figure-card">
-                <div class="figure-stage">
-                  <img src="assets/figures/app_within_chip.png" width="1900" height="824" alt="Appendix Figure 13: Within-chip fixed-effects regression nested R-squared and incremental Delta R-squared" loading="lazy" />
-                  <span class="zoom-hint">Click to enlarge</span>
-                </div>
-                <figcaption class="figure-caption">
-                  <strong>Appendix Figure 13.</strong> Within-chip fixed-effects regression: nested total <em>R</em>&sup2; (<strong>a</strong>) and incremental partial &Delta;<em>R</em>&sup2; for consistency <em>C</em> and interaction <em>U</em>&times;<em>C</em> (<strong>b</strong>).
+                  <strong>Appendix Fig. 1. Lexical balance:</strong> Length is matched in both sets; frequency varies across expansion categories (<em>p</em> = 0.0017).
                 </figcaption>
               </figure>
             </div>
-          </div>
 
-          <div class="tab-panel" data-tab-panel="app-logprob">
-            <p class="body-p">
-              Across repeated trials of fixed incongruent primary word&ndash;chip cells in GPT-4o (<em>n</em> = 2,218) and Qwen3.6-27B (<em>n</em> = 2,228), trial-level semantic-vs-visual log-odds from top-20 token log-probabilities favor two-component over one-component Gaussian mixtures (&Delta;BIC increasing with consistency in GPT-4o at <em>&rho;</em> = 0.238 [0.200, 0.274]; bin means 13.9&ndash;33.2 across all bins in Qwen), disfavoring a single fixed additive logit shift (Appendix Sec. 6, Fig. 14).
-            </p>
-            <figure class="figure-card">
-              <div class="figure-stage">
-                <img src="assets/figures/app_logprob_mixture.png" width="1800" height="1070" alt="Appendix Figure 14: Trial-level semantic-versus-visual log-odds mixture diagnostics" loading="lazy" />
-                <span class="zoom-hint">Click to enlarge</span>
-              </div>
-              <figcaption class="figure-caption">
-                <strong>Appendix Figure 14.</strong> Trial-level semantic-vs-visual log-odds mixture &Delta;BIC and strong two-component support fraction (&Delta;BIC &gt; 10) across visual-consistency bins in GPT-4o (<strong>a, b</strong>) and Qwen3.6-27B (<strong>c, d</strong>).
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="tab-panel" data-tab-panel="app-traces">
-            <p class="body-p">
-              On the matched 40-chip subset (4,800 traces/model), Kimi-K2.6 and Qwen3.6-27B closely replicate Claude 3.7 Sonnet: cellwise response alignment is <strong><em>r</em> = 0.981</strong> (Kimi) and <strong><em>r</em> = 0.966</strong> (Qwen) with no attenuation in paired differences, lexical awareness reaches 91.8%&ndash;96.3% on prototypes, and modal answer match stays 89%&ndash;97% even when traces explicitly state meaning-exclusion rules (Appendix Sec. 8, Table 13 &amp; Fig. 17&ndash;18).
-            </p>
-            <div class="fig-grid-2">
-              <figure class="figure-card">
+            <div class="tab-panel" data-tab-panel="lex-assoc">
+              <figure class="figure-card fig-w-820" style="margin-top:0;">
                 <div class="figure-stage">
-                  <img src="assets/figures/app_reasoning_cellwise.png" width="1850" height="943" alt="Appendix Figure 17: Matched 40-chip paired reasoning evaluation on Kimi-K2.6 and Qwen3.6-27B" loading="lazy" />
+                  <img src="assets/figures/app_lexical_associations.png" width="1800" height="807" alt="Appendix Figure 2: Neither word length nor frequency predicts semantic effect size" loading="lazy" />
                   <span class="zoom-hint">Click to enlarge</span>
                 </div>
                 <figcaption class="figure-caption">
-                  <strong>Appendix Figure 17.</strong> Matched 40-chip paired reasoning evaluation on Kimi-K2.6 and Qwen3.6-27B.
-                </figcaption>
-              </figure>
-              <figure class="figure-card">
-                <div class="figure-stage">
-                  <img src="assets/figures/app_reasoning_traces.png" width="1850" height="1214" alt="Appendix Figure 18: Reasoning-trace awareness and modal answer match in Kimi-K2.6 and Qwen3.6-27B" loading="lazy" />
-                  <span class="zoom-hint">Click to enlarge</span>
-                </div>
-                <figcaption class="figure-caption">
-                  <strong>Appendix Figure 18.</strong> Reasoning-trace phrase frequencies, per-word awareness, and modal answer match split by explicit exclusion presence vs. absence (<em>n</em> = 4,800 traces/model).
+                  <strong>Appendix Fig. 2. Null lexical prediction:</strong> Neither character length (<em>p</em> = 0.145) nor log<sub>10</sub> frequency (<em>p</em> = 0.871) predicts union-ROI semantic effect size.
                 </figcaption>
               </figure>
             </div>
           </div>
         </div>
 
-        <p class="appendix-note">
-          Complete experimental prompts, mathematical derivations (&Delta;<em>L</em>(<em>d</em>) and gating weights), split-half reliability, per-word FWER permutation tests, and all 13 tables and 18 figures are available in the <a href="#reader" data-open-reader="appendix">21-page Supplementary Material PDF</a> below.
-        </p>
+        <!-- B. Semantic Specificity & Per-Word Existence -->
+        <div id="supp-b" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">B.</span>Semantic specificity controls &amp; per-word existence</h3>
+          <p class="lead-p">
+            Shuffling letters collapses raw-cell lift across all five models (+0.0164 &rarr; +0.0021), removing all 8 potential lexical color terms leaves 100/120 expansion pairs positive (+0.0755), and per-word trial permutations confirm localized effects across models.
+          </p>
+
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_shuffle_control.png" width="1900" height="1011" alt="Appendix Figure 7: Five-model shuffled-letter semantic control" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 7. Shuffled-letter control (5 models):</strong> Disrupting canonical word form collapses raw-cell lift (+0.0164 &rarr; +0.0021) with reliable absolute attenuation in every model.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card fig-w-760">
+            <div class="figure-stage">
+              <img src="assets/figures/app_strict_effect.png" width="1750" height="2104" alt="Appendix Figure 6: Strict 40 non-color expansion nouns" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 6. Strict 40 non-color nouns (expansion set):</strong> Excluding all 8 potential lexical color terms (red labels) leaves 100/120 model&ndash;word pairs positive (pooled +0.0755).
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_existence_claude37.png" width="1950" height="1047" alt="Appendix Figure 8: Per-word congruent-channel effect maps for Claude 3.7 Sonnet" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 8. Per-word Munsell effect maps (Claude 3.7 Sonnet):</strong> Congruent shift <code>md(l, h)</code> across all 8 primary words with trial-level permutation FWER overlays (stippling: max-cell; contour: cluster-mass).
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card fig-w-500">
+            <div class="figure-stage">
+              <img src="assets/figures/app_existence_overview.png" width="1350" height="1511" alt="Appendix Figure 9: Cross-model per-word peak existence overview" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 9. Cross-model existence overview:</strong> Signed peak congruent effect per word across all five models (19/20 prototype cells pass max-cell FWER).
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- C. Testing Alternative Accounts of the Bayesian-Integration Parallel -->
+        <div id="supp-c" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">C.</span>Testing alternative accounts of the Bayesian-integration parallel</h3>
+          <p class="lead-p">
+            Beyond replicating boundary-peaked locality across all five primary models, these controls test simpler non-Bayesian explanations to strengthen the parallel with consistency-gated cue integration: distance decay persists on the log-odds scale &Delta;<em>L</em>(<em>d</em>) (ruling out softmax saturation from a constant logit bias), semantic&ndash;visual consistency adds variance beyond bare-patch naming uncertainty (<code>qtrbase</code>, disfavoring a pure uncertainty-only account), and repeated incongruent trials show two-component log-odds mixtures rather than a single fixed shift.
+          </p>
+
+          <figure class="figure-card fig-w-540">
+            <div class="figure-stage">
+              <img src="assets/figures/app_five_model_locality.png" width="1350" height="937" alt="Appendix Figure 11: Five-model primary-set locality curve" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 11. Five-model primary locality:</strong> All five models peak in <em>d</em> &isin; [1.75, 2.25] and decay toward zero by <em>d</em> = 3.75.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_locality_logodds.png" width="1850" height="717" alt="Appendix Figure 10: Congruent-channel log-odds shift versus normalized distance" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 10. Log-odds shift &Delta;<em>L</em>(<em>d</em>):</strong> Shift declines with distance on the log-odds scale, ruling out softmax saturation under a distance-invariant constant logit bias.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_uncertainty_curve.png" width="1900" height="677" alt="Appendix Figure 12: Semantic target lift versus bare-patch naming entropy" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 12. Bare-patch uncertainty curve (<code>qtrbase</code>):</strong> Strictly positive lifts persist even on zero-entropy patches (<em>U</em> = 0 bits), arguing against a pure visual-ambiguity account.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_within_chip.png" width="1900" height="824" alt="Appendix Figure 13: Within-chip fixed-effects regression nested R-squared and incremental Delta R-squared" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 13. Within-chip fixed-effects regression:</strong> Absorbing chip entropy <em>U</em>, semantic&ndash;visual consistency <em>C</em> and <em>U</em>&times;<em>C</em> add strictly positive &Delta;<em>R</em>&sup2; beyond bare-patch probability <em>Q</em>, supporting consistency-dependent gating beyond baseline uncertainty alone.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card fig-w-820">
+            <div class="figure-stage">
+              <img src="assets/figures/app_logprob_mixture.png" width="1800" height="1070" alt="Appendix Figure 14: Trial-level semantic-versus-visual log-odds mixture diagnostics" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 14. Trial-level log-odds mixtures (GPT-4o &amp; Qwen3.6-27B):</strong> Positive two-component &Delta;BIC across incongruent cells disfavors a single fixed additive logit shift in favor of hierarchical within-input organization.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- D. Multi-Model Reasoning Replication -->
+        <div id="supp-d" class="finding-entry">
+          <h3 class="finding-title"><span class="finding-index">D.</span>Multi-model reasoning replication (Kimi-K2.6 &amp; Qwen3.6-27B)</h3>
+          <p class="lead-p">
+            Matched 40-chip paired runs replicate Claude's behavioral persistence (<em>r</em> = 0.981 / 0.966, zero paired attenuation) and trace-level awareness patterns (4,800 traces/model).
+          </p>
+
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_reasoning_cellwise.png" width="1850" height="943" alt="Appendix Figure 17: Matched 40-chip paired reasoning evaluation on Kimi-K2.6 and Qwen3.6-27B" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 17. Paired reasoning evaluation (40 chips):</strong> Positive lifts persist under reasoning with no paired attenuation and tight cellwise alignment (<em>r</em> = 0.981 / 0.966).
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-stage">
+              <img src="assets/figures/app_reasoning_traces.png" width="1850" height="1214" alt="Appendix Figure 18: Reasoning-trace awareness and modal answer match in Kimi-K2.6 and Qwen3.6-27B" loading="lazy" />
+              <span class="zoom-hint">Click to enlarge</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Appendix Fig. 18. Reasoning traces (4,800 traces/model):</strong> Phrase frequencies, per-word awareness (92%&ndash;96% on prototypes), and 89%&ndash;97% modal match despite explicit exclusion.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- Online PDF Reader -->
     <section id="reader" class="section">
       <div class="container">
-        <div class="prose">
-          <h2 class="section-title">Paper &amp; Supplementary PDF</h2>
-          <p class="section-intro">
-            Preview or download either the 21-page Supplementary Material (Appendix) or the 9-page AAAI-2027 Main Paper below.
-          </p>
-        </div>
+        <h2 class="section-title">Paper &amp; Supplementary PDF</h2>
 
         <div class="reader-shell">
           <div class="reader-toolbar">
@@ -644,7 +680,7 @@
           ></iframe>
 
           <div class="reader-footer">
-            <span>Direct links (recommended on mobile browsers):</span>
+            <span>Direct links:</span>
             <div class="reader-footer-links">
               <a href="assets/pdfs/main.pdf" target="_blank" rel="noopener">Main Paper PDF (1.8 MB)</a>
               <a href="assets/pdfs/appendix.pdf" target="_blank" rel="noopener">Supplementary Appendix PDF (3.6 MB)</a>
@@ -657,33 +693,29 @@
     <!-- Acknowledgments & BibTeX -->
     <section id="citation" class="section">
       <div class="container">
-        <div class="prose">
-          <h2 class="section-title">Acknowledgments &amp; Citation</h2>
+        <h2 class="section-title">Acknowledgments &amp; Citation</h2>
 
-          <h3 class="sub-heading">Acknowledgments</h3>
-          <p class="body-p">
-            HZ was supported by National Natural Science Foundation of China (32471152) and funding from Peking-Tsinghua Center for Life Sciences. DH was supported by National Science Foundation of China (62376007), National Science Foundation of China (under Key Project No. 92570203), Beijing Natural Science Foundation (Z250001), and Beijing Major Science and Technology Project under Contract no. Z251100008425004.
-          </p>
+        <p class="lead-p">
+          HZ was supported by National Natural Science Foundation of China (32471152) and funding from Peking-Tsinghua Center for Life Sciences. DH was supported by National Science Foundation of China (62376007), National Science Foundation of China (under Key Project No. 92570203), Beijing Natural Science Foundation (Z250001), and Beijing Major Science and Technology Project under Contract no. Z251100008425004.
+        </p>
 
-          <div class="bibtex-wrap">
-            <div class="bibtex-bar">
-              <span>BibTeX</span>
-              <button type="button" id="copy-bibtex-btn" class="copy-btn">Copy</button>
-            </div>
-            <pre class="bibtex-code"><code id="bibtex-content">@inproceedings{jiang2027language,
+        <div class="bibtex-wrap">
+          <div class="bibtex-bar">
+            <span>BibTeX</span>
+            <button type="button" id="copy-bibtex-btn" class="copy-btn">Copy</button>
+          </div>
+          <pre class="bibtex-code"><code id="bibtex-content">@inproceedings{jiang2027language,
   title     = {Language Involuntarily Colors Perception: Graded Semantic Influence on Color Judgments in Multimodal Large Language Models},
   author    = {Jiang, Linfeng and Lu, Yi-Long and He, Di and Zhang, Hang},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
   year      = {2027},
   url       = {https://rorschachssr.github.io/cStroop4mllm}
 }</code></pre>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-license">

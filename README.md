@@ -17,7 +17,7 @@ cStroop4mllm/
 ├── assets/
 │   ├── css/style.css   # Self-contained stylesheet (zero external CSS framework)
 │   ├── js/main.js      # Tabs, PDF switcher, lightbox zoom, BibTeX copy, scrollspy
-│   ├── figures/        # High-DPI web renders of main (Figs. 1–5) & curated appendix figures
+│   ├── figures/        # High-DPI web renders of all 5 main & 18 appendix figures
 │   ├── pdfs/           # Final main.pdf (9 pp.) and appendix.pdf (21 pp.)
 │   └── favicon.svg     # Munsell spectrum SVG icon
 ├── .nojekyll           # Direct static serving on GitHub Pages
