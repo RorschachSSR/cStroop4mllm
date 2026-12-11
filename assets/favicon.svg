@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="cStroop4mllm">
+  <rect width="64" height="64" rx="14" fill="#141923"/>
+  <g fill="none" stroke-width="7" stroke-linecap="butt">
+    <path d="M 32 10 A 22 22 0 0 1 47.56 16.44" stroke="#e04f3e"/>
+    <path d="M 47.56 16.44 A 22 22 0 0 1 54 32" stroke="#eb8c2d"/>
+    <path d="M 54 32 A 22 22 0 0 1 47.56 47.56" stroke="#e6c229"/>
+    <path d="M 47.56 47.56 A 22 22 0 0 1 32 54" stroke="#53a854"/>
+    <path d="M 32 54 A 22 22 0 0 1 16.44 47.56" stroke="#2c9d92"/>
+    <path d="M 16.44 47.56 A 22 22 0 0 1 10 32" stroke="#3678cf"/>
+    <path d="M 10 32 A 22 22 0 0 1 16.44 16.44" stroke="#7d5cc6"/>
+    <path d="M 16.44 16.44 A 22 22 0 0 1 32 10" stroke="#ce508f"/>
+  </g>
+  <circle cx="32" cy="32" r="9.5" fill="#fafafb"/>
+  <circle cx="32" cy="32" r="4" fill="#141923"/>
+</svg>
